@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://b64bg5djsuss2"]
+
+[ext_resource type="PackedScene" uid="uid://cah2dechw3sf7" path="res://parts/arm/bobot.glb" id="1_5qy1j"]
+[ext_resource type="Script" uid="uid://dwm3kqa6nmjnp" path="res://parts/arm/arm.gd" id="2_vvahd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7mycd"]
+radius = 0.21101792
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hdbtg"]
+emission_enabled = true
+emission = Color(0.3336371, 0.93359375, 0.063187465, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7mycd"]
+material = SubResource("StandardMaterial3D_hdbtg")
+radius = 0.1
+height = 0.1
+
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_u61r1"]
+angle = 2.0943952
+
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_wo6b5"]
+angle = 2.443461
+
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_xca3b"]
+angle = 2.0943952
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vvahd"]
+size = Vector3(0.3, 0.21164551, 0.3)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lquwl"]
+radius = 0.45361328
+height = 3.0444336
+
+[node name="bobot" unique_id=1764331614 instance=ExtResource("1_5qy1j")]
+
+[node name="target" type="CharacterBody3D" parent="." index="0" unique_id=1636245982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87180996, 0.87681055, 0)
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("2_vvahd")
+
+[node name="Marker3D" type="Marker3D" parent="target" index="0" unique_id=1686962450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.61186284, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="target" index="1" unique_id=696083402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18725169, 0)
+shape = SubResource("SphereShape3D_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="target" index="2" unique_id=2039170273]
+visible = false
+mesh = SubResource("SphereMesh_7mycd")
+
+[node name="LookAtModifier3D" type="LookAtModifier3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1431822448) index="0" unique_id=671087777]
+target_node = NodePath("../../../target")
+bone_name = "spin_2"
+bone = 1
+use_secondary_rotation = false
+
+[node name="CCDIK3D" type="CCDIK3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1431822448) index="1" unique_id=1518487407]
+setting_count = 1
+settings/0/target_node = NodePath("../../../target")
+settings/0/root_bone_name = "section_1_2"
+settings/0/root_bone = 2
+settings/0/end_bone_name = "grabber"
+settings/0/end_bone = 5
+settings/0/extend_end_bone = false
+settings/0/joint_count = 4
+settings/0/joints/0/rotation_axis = 0
+settings/0/joints/0/limitation = SubResource("JointLimitationCone3D_u61r1")
+settings/0/joints/0/limitation/right_axis = 0
+settings/0/joints/0/limitation/rotation_offset = Quaternion(0, 0, 0, 1)
+settings/0/joints/0/use_rest_for_limitation = false
+settings/0/joints/1/rotation_axis = 0
+settings/0/joints/1/limitation = SubResource("JointLimitationCone3D_wo6b5")
+settings/0/joints/1/limitation/right_axis = 0
+settings/0/joints/1/limitation/rotation_offset = Quaternion(0.92, 0, 0, 1)
+settings/0/joints/1/use_rest_for_limitation = false
+settings/0/joints/2/rotation_axis = 0
+settings/0/joints/2/limitation = SubResource("JointLimitationCone3D_xca3b")
+settings/0/joints/2/limitation/right_axis = 0
+settings/0/joints/2/limitation/rotation_offset = Quaternion(0.5, 0, 0, 1)
+settings/0/joints/2/use_rest_for_limitation = false
+settings/0/joints/3/rotation_axis = 0
+settings/0/joints/3/limitation = null
+settings/0/joints/3/use_rest_for_limitation = false
+
+[node name="LookAtModifier3D2" type="LookAtModifier3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1431822448) index="2" unique_id=462424506]
+target_node = NodePath("../../../target/Marker3D")
+bone_name = "grabber"
+bone = 5
+forward_axis = 2
+primary_rotation_axis = 0
+use_secondary_rotation = false
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1431822448) index="3" unique_id=47603446]
+bone_name = "grabber"
+bone_idx = 5
+
+[node name="grabber_light" type="SpotLight3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0" unique_id=726395744]
+unique_name_in_owner = true
+transform = Transform3D(1, 1.4210855e-14, 1.7763568e-15, 0, -4.3710312e-08, -1.0000001, 0, 1.0000002, -1.3498357e-07, 1.5528059e-09, 0.18188918, -3.33786e-06)
+layers = 4
+light_color = Color(0.9473862, 0, 0.21710184, 1)
+light_energy = 6.21
+shadow_enabled = true
+spot_angle = 24.9
+spot_angle_attenuation = 6.964402
+
+[node name="grabber_area" type="Area3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="1" unique_id=1308251233]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 2.842171e-14, 0, 1, 3.640014e-12, 0, 2.0351949e-15, 1, 1.9579147e-09, 0.22934097, -4.4107437e-06)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/BoneAttachment3D/grabber_area" index="0" unique_id=274408829]
+transform = Transform3D(1, 0, 1.4210855e-12, 0, 1, 1.8190098e-10, 0, 2.0351949e-15, 1, 1.4782415e-09, 0.12897652, -3.1590462e-06)
+shape = SubResource("BoxShape3D_vvahd")
+
+[node name="Inventory" type="Node3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="2" unique_id=1690696341]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 7.1054274e-14, 0, 1, 9.096982e-12, 0, 2.0351949e-15, 1, 3.41214e-09, 0.39968508, -7.56979e-06)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1603993049]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1091148563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5222168, 0)
+shape = SubResource("CapsuleShape3D_lquwl")
+
+[connection signal="body_entered" from="Armature/Skeleton3D/BoneAttachment3D/grabber_area" to="target" method="_on_grabber_area_body_entered"]

@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://is4ub1xjhmpn"]
+
+[ext_resource type="PackedScene" uid="uid://dwc858qdrx8w1" path="res://parts/item/item.tscn" id="1_478q2"]
+[ext_resource type="PackedScene" uid="uid://mcrgj2gdhu27" path="res://parts/item/variants/item_tv.glb" id="2_c40ix"]
+[ext_resource type="Script" uid="uid://bi6ma8o7qhm3o" path="res://parts/item/variants/item_tv.gd" id="2_wdcmf"]
+[ext_resource type="Material" uid="uid://cbcq3u0tssqtj" path="res://materials/tv_noise.tres" id="3_2dx5f"]
+
+[sub_resource type="Gradient" id="Gradient_vyvwm"]
+colors = PackedColorArray(0.39257813, 0.39257813, 0.39257813, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wdcmf"]
+noise_type = 3
+seed = 4343
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2dx5f"]
+noise = SubResource("FastNoiseLite_wdcmf")
+color_ramp = SubResource("Gradient_vyvwm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wyftd"]
+noise_type = 3
+seed = 532532
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_86iyp"]
+noise = SubResource("FastNoiseLite_wyftd")
+color_ramp = SubResource("Gradient_vyvwm")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_86iyp"]
+noise_type = 3
+seed = 4353
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_41ul3"]
+noise = SubResource("FastNoiseLite_86iyp")
+color_ramp = SubResource("Gradient_vyvwm")
+
+[sub_resource type="Gradient" id="Gradient_wdcmf"]
+colors = PackedColorArray(0.39257813, 0.39257813, 0.39257813, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2dx5f"]
+noise_type = 3
+seed = 4543
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wyftd"]
+noise = SubResource("FastNoiseLite_2dx5f")
+color_ramp = SubResource("Gradient_wdcmf")
+
+[sub_resource type="Gradient" id="Gradient_2dx5f"]
+colors = PackedColorArray(0.39257813, 0.39257813, 0.39257813, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_41ul3"]
+noise_type = 3
+seed = 232
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_62q2f"]
+noise = SubResource("FastNoiseLite_41ul3")
+color_ramp = SubResource("Gradient_2dx5f")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdcmf"]
+size = Vector3(0.274, 0.34, 0.43)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_k7mod"]
+noise_type = 0
+frequency = 0.151
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bnjgw"]
+noise = SubResource("FastNoiseLite_k7mod")
+
+[node name="Item" unique_id=2089380264 instance=ExtResource("1_478q2")]
+mass = 10.0
+script = ExtResource("2_wdcmf")
+frames = Array[NoiseTexture2D]([SubResource("NoiseTexture2D_2dx5f"), SubResource("NoiseTexture2D_86iyp"), SubResource("NoiseTexture2D_41ul3"), SubResource("NoiseTexture2D_wyftd"), SubResource("NoiseTexture2D_62q2f")])
+material = ExtResource("3_2dx5f")
+
+[node name="item_tv2" parent="." index="0" unique_id=1911743073 instance=ExtResource("2_c40ix")]
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1675475547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007849112, 0.045058593, 0)
+shape = SubResource("BoxShape3D_wdcmf")
+
+[node name="projector" type="SpotLight3D" parent="." index="2" unique_id=1280980187]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+light_energy = 3.0
+light_projector = SubResource("NoiseTexture2D_bnjgw")
+shadow_enabled = true
+spot_angle = 40.92
+spot_angle_attenuation = 4.2870936
+
+[node name="Timer" type="Timer" parent="." index="3" unique_id=2100948001]
+wait_time = 0.06
+
+[connection signal="timeout" from="Timer" to="." method="yurp"]

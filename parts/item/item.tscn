@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dwc858qdrx8w1"]
+
+[ext_resource type="Script" uid="uid://k10ymvbbviun" path="res://parts/item/item.gd" id="1_xii16"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tnite"]
+size = Vector3(0.15, 0.15, 0.15)
+
+[node name="Item" type="RigidBody3D" unique_id=2089380264]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_xii16")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1675475547]
+shape = SubResource("BoxShape3D_tnite")

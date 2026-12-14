@@ -1,0 +1,32 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bhbpp0tdfcp0v"]
+
+[sub_resource type="Gradient" id="Gradient_l046f"]
+offsets = PackedFloat32Array(0.41293532, 0.9883914)
+colors = PackedColorArray(0.42557132, 0.42557135, 0.42557132, 1, 0.77717847, 0.7771765, 0.7771762, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bg1gb"]
+noise_type = 2
+seed = -3
+frequency = 0.0139
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pwdbe"]
+noise = SubResource("FastNoiseLite_bg1gb")
+color_ramp = SubResource("Gradient_l046f")
+as_normal_map = true
+bump_strength = 1.9
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_prsad"]
+noise_type = 2
+seed = -3
+frequency = 0.0139
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wnq4g"]
+noise = SubResource("FastNoiseLite_prsad")
+color_ramp = SubResource("Gradient_l046f")
+seamless = true
+
+[resource]
+albedo_color = Color(0.5509582, 0.5509586, 0.55095834, 1)
+metallic = 1.0
+roughness_texture = SubResource("NoiseTexture2D_wnq4g")
+normal_texture = SubResource("NoiseTexture2D_pwdbe")

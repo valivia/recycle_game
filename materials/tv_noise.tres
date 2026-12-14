@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cbcq3u0tssqtj"]
+
+[ext_resource type="Shader" uid="uid://bcbjp18y7u8m6" path="res://materials/tv_noise_shader.tres" id="1_k7mod"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_k7mod"]
+noise_type = 0
+frequency = 0.151
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v7rih"]
+noise = SubResource("FastNoiseLite_k7mod")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_k7mod")
+shader_parameter/scroll = Vector2(2, 2)
+shader_parameter/scroll_texture = SubResource("NoiseTexture2D_v7rih")
+shader_parameter/intensity = 1.0

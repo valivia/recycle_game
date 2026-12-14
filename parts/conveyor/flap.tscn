@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dq3irjj5fij5u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6vtr"]
+size = Vector3(0.1, 0.57421875, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31cxq"]
+albedo_color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31cxq"]
+material = SubResource("StandardMaterial3D_31cxq")
+size = Vector3(0.1, 0.5708008, 0.01)
+
+[node name="flap" type="RigidBody3D" unique_id=1272627825]
+collision_mask = 4
+mass = 0.1
+angular_damp = 10.859
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=1629539978]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+node_b = NodePath("..")
+angular_limit/enable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1641961936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28710938, 0)
+shape = SubResource("BoxShape3D_d6vtr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=772434043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2854004, 0)
+mesh = SubResource("BoxMesh_31cxq")

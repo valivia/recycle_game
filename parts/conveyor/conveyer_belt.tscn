@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bmoqe6iesj4x7"]
+
+[ext_resource type="Script" uid="uid://cf0pkticehy1k" path="res://parts/conveyor/conveyer_belt.gd" id="1_gtt0d"]
+[ext_resource type="PackedScene" uid="uid://r33hiok0v6fu" path="res://parts/item/variants/item_flashlight.tscn" id="2_ai84w"]
+[ext_resource type="PackedScene" uid="uid://qthloq6115v2" path="res://parts/conveyor/conveyor_cover.glb" id="2_d6vtr"]
+[ext_resource type="PackedScene" uid="uid://b8lttdoe7iwen" path="res://parts/conveyor/belt.glb" id="2_tqa3y"]
+[ext_resource type="PackedScene" uid="uid://dq3irjj5fij5u" path="res://parts/conveyor/flap.tscn" id="3_d6vtr"]
+[ext_resource type="PackedScene" uid="uid://is4ub1xjhmpn" path="res://parts/item/variants/item_tv.tscn" id="3_skkiq"]
+[ext_resource type="Material" uid="uid://b6pfoepc4yu5e" path="res://materials/text.tres" id="7_r004y"]
+[ext_resource type="FontFile" uid="uid://dhw4m2fveo38e" path="res://assets/Doto_Rounded-Bold.ttf" id="7_skkiq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6vtr"]
+size = Vector3(2, 2.561, 1.299794)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_etwf8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kf0om"]
+size = Vector3(0.8, 0.1, 3.0531616)
+
+[sub_resource type="TextMesh" id="TextMesh_j2v7i"]
+material = ExtResource("7_r004y")
+font = ExtResource("7_skkiq")
+font_size = 10
+depth = 0.01
+
+[node name="Conveyer Belt" type="Node3D" unique_id=1183112607]
+script = ExtResource("1_gtt0d")
+items = Array[PackedScene]([ExtResource("2_ai84w"), ExtResource("3_skkiq")])
+
+[node name="Node3D" type="Node3D" parent="." unique_id=157757999]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1662329806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+collision_layer = 0
+collision_mask = 2
+
+[node name="flaps" type="Node3D" parent="StaticBody3D" unique_id=557693166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.196463, -1.1249316)
+
+[node name="flap7" parent="StaticBody3D/flaps" unique_id=2116248886 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35699898, 0, 0)
+
+[node name="flap6" parent="StaticBody3D/flaps" unique_id=279414721 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23799932, 0, 0)
+
+[node name="flap4" parent="StaticBody3D/flaps" unique_id=1272627825 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23577476, 0, 0)
+
+[node name="flap5" parent="StaticBody3D/flaps" unique_id=1633139893 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35588646, 0, 0)
+
+[node name="flap3" parent="StaticBody3D/flaps" unique_id=1391989329 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11788738, 0, 0)
+
+[node name="flap2" parent="StaticBody3D/flaps" unique_id=447433942 instance=ExtResource("3_d6vtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11899966, 0, 0)
+
+[node name="flap" parent="StaticBody3D/flaps" unique_id=1129840293 instance=ExtResource("3_d6vtr")]
+
+[node name="conveyor_cover" parent="StaticBody3D" unique_id=80573940 instance=ExtResource("2_d6vtr")]
+
+[node name="cover_light" type="AreaLight3D" parent="StaticBody3D/conveyor_cover" unique_id=1419505778]
+unique_name_in_owner = true
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 0, 1.1524072, -0.97855437)
+light_color = Color(0.5411765, 0.1764706, 0.11372549, 1)
+light_energy = 0.199
+light_size = 0.19
+light_specular = 0.0
+shadow_enabled = true
+area_range = 1.0
+area_attenuation = 3.79
+area_size = Vector2(0.5665021, 0.070023105)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1682301827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014007568, 1.2807007, -1.3769091)
+shape = SubResource("BoxShape3D_d6vtr")
+
+[node name="Mesh" type="StaticBody3D" parent="." unique_id=1945562548]
+physics_material_override = SubResource("PhysicsMaterial_etwf8")
+constant_linear_velocity = Vector3(0, 0, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mesh" unique_id=602568669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5520402, -0.035491943)
+shape = SubResource("BoxShape3D_kf0om")
+
+[node name="belt" parent="Mesh" unique_id=644944926 instance=ExtResource("2_tqa3y")]
+
+[node name="Inventory" type="Node3D" parent="." unique_id=1377577371]
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=305888289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8736043, -0.5430623)
+
+[node name="display" type="MeshInstance3D" parent="." unique_id=1475330713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3159075, 0.104626626)
+mesh = SubResource("TextMesh_j2v7i")
+
+[node name="display_timer" type="Timer" parent="display" unique_id=411134881]
+wait_time = 0.08
+one_shot = true
+
+[connection signal="timeout" from="display/display_timer" to="." method="_on_timer_timeout"]

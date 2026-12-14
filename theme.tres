@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://c1upu6f76ibbe"]
+
+[ext_resource type="FontFile" uid="uid://dhw4m2fveo38e" path="res://assets/Doto_Rounded-Bold.ttf" id="1_e1x85"]
+
+[resource]
+default_font = ExtResource("1_e1x85")
+Label/colors/font_color = Color(1, 0.7411765, 0.078431375, 1)
+RichTextLabel/colors/default_color = Color(1, 0.7411765, 0.078431375, 1)

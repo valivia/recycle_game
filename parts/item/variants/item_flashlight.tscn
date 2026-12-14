@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://r33hiok0v6fu"]
+
+[ext_resource type="PackedScene" uid="uid://dwc858qdrx8w1" path="res://parts/item/item.tscn" id="1_btxui"]
+[ext_resource type="PackedScene" uid="uid://c2t366snax8k1" path="res://parts/item/variants/flashlight.glb" id="2_iavwy"]
+[ext_resource type="Script" uid="uid://dgv5eqvrnrkpv" path="res://parts/item/variants/item_flashlight.gd" id="2_snk0j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_seff8"]
+size = Vector3(0.3, 0.15, 0.15)
+
+[node name="Item" unique_id=2089380264 instance=ExtResource("1_btxui")]
+script = ExtResource("2_snk0j")
+id = "item_flashlight"
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1675475547]
+shape = SubResource("BoxShape3D_seff8")
+
+[node name="flashlight2" parent="." index="1" unique_id=1582115921 instance=ExtResource("2_iavwy")]
+
+[node name="light" type="SpotLight3D" parent="." index="2" unique_id=1060164123]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.13775513, 0, 0)
+light_energy = 2.0
+light_size = 0.05
+spot_range = 2.0
+spot_angle = 19.84
+
+[editable path="flashlight2"]

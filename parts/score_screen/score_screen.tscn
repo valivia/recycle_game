@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://k4c8u4ffjram"]
+
+[ext_resource type="PackedScene" uid="uid://djtl5oukbb8sb" path="res://parts/score_screen/score_screen.glb" id="1_oliuf"]
+[ext_resource type="Script" uid="uid://c4qnwlh32ucit" path="res://parts/score_screen/score_screen.gd" id="1_q0b8q"]
+[ext_resource type="FontFile" uid="uid://dhw4m2fveo38e" path="res://assets/Doto_Rounded-Bold.ttf" id="2_7bujj"]
+[ext_resource type="Material" uid="uid://b6pfoepc4yu5e" path="res://materials/text.tres" id="3_q0b8q"]
+
+[sub_resource type="TextMesh" id="TextMesh_vnnsc"]
+material = ExtResource("3_q0b8q")
+text = "00"
+font = ExtResource("2_7bujj")
+font_size = 32
+depth = 0.01
+
+[node name="ScoreScreen" type="Node3D" unique_id=1436457237]
+script = ExtResource("1_q0b8q")
+
+[node name="score_screen" parent="." unique_id=1621710618 instance=ExtResource("1_oliuf")]
+
+[node name="display" type="MeshInstance3D" parent="." unique_id=389533376]
+mesh = SubResource("TextMesh_vnnsc")
